@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState, useEffect, memo } from "react";
+import { useState, memo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Users, Ticket, Calendar } from "lucide-react";
 import { useRTL } from "@/hooks/useRTL";
 import SectionBadge from "@/components/ui/SectionBadge";
 import SafeImage from "@/components/ui/SafeImage";
@@ -21,12 +20,6 @@ interface SponsorsStripContentProps {
   badgeLabel: string;
   introText: string;
   sponsors: Sponsor[];
-  stat1Number: string;
-  stat1Label: string;
-  stat2Number: string;
-  stat2Label: string;
-  stat3Number: string;
-  stat3Label: string;
   ctaHeading: string;
   ctaDescription: string;
   ctaLabel: string;
@@ -125,92 +118,6 @@ const SponsorLogoCard = memo(function SponsorLogoCard({ sponsor }: { sponsor: Sp
 });
 
 /* ═══════════════════════════════════════════
-   AnimatedStatItem – عداد متحرك (مستقل + memo)
-   ═══════════════════════════════════════════ */
-const AnimatedStatItem = memo(function AnimatedStatItem({
-  number,
-  label,
-  delay,
-  shouldReduceMotion,
-  icon,
-}: {
-  number: string;
-  label: string;
-  delay: number;
-  shouldReduceMotion: boolean | null;
-  icon: React.ReactNode;
-}) {
-  const [count, setCount] = useState(0);
-  const numericValue = parseInt(number.replace(/\D/g, '')) || 0;
-  const suffix = number.replace(/[0-9]/g, '');
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    if (shouldReduceMotion || hasAnimated.current) {
-      setCount(numericValue);
-      return;
-    }
-    hasAnimated.current = true;
-    const timeout = setTimeout(() => {
-      const duration = 2000;
-      const steps = 60;
-      const increment = numericValue / steps;
-      let current = 0;
-      const interval = setInterval(() => {
-        current += increment;
-        if (current >= numericValue) {
-          setCount(numericValue);
-          clearInterval(interval);
-        } else {
-          setCount(Math.floor(current));
-        }
-      }, duration / steps);
-      return () => clearInterval(interval);
-    }, delay * 1000);
-    return () => clearTimeout(timeout);
-  }, [numericValue, delay, shouldReduceMotion]);
-
-  return (
-    <motion.div
-      initial={shouldReduceMotion ? {} : { opacity: 0, y: 30, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] }}
-      className="relative group text-center px-4 py-6"
-    >
-      <motion.div
-        initial={shouldReduceMotion ? {} : { scale: 0 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: delay + 0.2, type: "spring", stiffness: 200 }}
-        className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-tedx-red/10 flex items-center justify-center text-tedx-red group-hover:bg-tedx-red group-hover:text-white transition-all duration-500"
-      >
-        {icon}
-      </motion.div>
-
-      <div className="relative">
-        <span className="text-4xl md:text-5xl lg:text-6xl font-black text-zinc-900 tracking-[-0.04em] tabular-nums">
-          {count}{suffix}
-        </span>
-        <div className="absolute inset-0 -z-10 blur-3xl bg-tedx-red/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      </div>
-
-      <p className="text-sm md:text-base text-zinc-400 mt-3 font-medium tracking-wide uppercase">
-        {label}
-      </p>
-
-      <motion.div
-        initial={shouldReduceMotion ? {} : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: delay + 0.4, ease: [0.23, 1, 0.32, 1] }}
-        className="mt-4 h-0.5 w-12 mx-auto bg-gradient-to-r from-transparent via-tedx-red/40 to-transparent origin-center"
-      />
-    </motion.div>
-  );
-});
-
-/* ═══════════════════════════════════════════
    المكون الرئيسي
    ═══════════════════════════════════════════ */
 export default function SponsorsStripContent({
@@ -218,12 +125,6 @@ export default function SponsorsStripContent({
   badgeLabel,
   introText,
   sponsors,
-  stat1Number,
-  stat1Label,
-  stat2Number,
-  stat2Label,
-  stat3Number,
-  stat3Label,
   ctaHeading,
   ctaDescription,
   ctaLabel,
@@ -301,63 +202,6 @@ export default function SponsorsStripContent({
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* ═══════ STATS SECTION ═══════ */}
-      <div className="container-padding relative pb-16 md:pb-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={shouldReduceMotion ? {} : { opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-            className="relative"
-          >
-            <div className="relative rounded-[32px] bg-gradient-to-b from-white to-zinc-50/80 border border-zinc-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] overflow-hidden">
-              <div
-                className="absolute inset-0 opacity-[0.03]"
-                style={{
-                  backgroundImage: "radial-gradient(circle at 1px 1px, #e62b1e 1px, transparent 0)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-tedx-red/[0.03] blur-3xl rounded-full" />
-
-              <div className="relative grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
-                <AnimatedStatItem
-                  number={stat1Number}
-                  label={stat1Label}
-                  delay={0.1}
-                  shouldReduceMotion={shouldReduceMotion}
-                  icon={<Users className="w-5 h-5" />}
-                />
-                <AnimatedStatItem
-                  number={stat2Number}
-                  label={stat2Label}
-                  delay={0.25}
-                  shouldReduceMotion={shouldReduceMotion}
-                  icon={<Ticket className="w-5 h-5" />}
-                />
-                <AnimatedStatItem
-                  number={stat3Number}
-                  label={stat3Label}
-                  delay={0.4}
-                  shouldReduceMotion={shouldReduceMotion}
-                  icon={<Calendar className="w-5 h-5" />}
-                />
-              </div>
-
-              <motion.div
-                initial={shouldReduceMotion ? {} : { scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, delay: 0.6, ease: [0.23, 1, 0.32, 1] }}
-                className="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-tedx-red/30 to-transparent origin-center"
-              />
-            </div>
-            <div className="absolute -inset-4 -z-10 rounded-[40px] bg-gradient-to-b from-tedx-red/[0.02] to-transparent blur-2xl" />
-          </motion.div>
         </div>
       </div>
 

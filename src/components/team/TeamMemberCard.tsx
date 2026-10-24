@@ -111,7 +111,7 @@ const TeamMemberCard = memo(function TeamMemberCard({
         role={isInteractive ? "button" : undefined}
         tabIndex={isInteractive ? 0 : undefined}
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-900">
+        <div className="relative aspect-[2/3] w-full overflow-hidden bg-zinc-900">
           {/* طبقة الحرف الأول (احتياطية) */}
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 z-0">
             <span className="text-5xl md:text-6xl font-black text-white/80 select-none drop-shadow-xl">
@@ -128,7 +128,7 @@ const TeamMemberCard = memo(function TeamMemberCard({
                 alt={fullName}
                 fill
                 unoptimized
-                className="object-cover group-hover:scale-105 transition-all duration-700 z-0"
+                className="object-cover transition-all duration-700 z-0"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
             </>
