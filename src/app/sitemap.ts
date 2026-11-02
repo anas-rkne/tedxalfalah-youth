@@ -8,6 +8,7 @@ const ROUTES = [
   "/timeline",
   "/team",
   "/apply",
+  "/tickets",
   "/thank-you",
 ];
 

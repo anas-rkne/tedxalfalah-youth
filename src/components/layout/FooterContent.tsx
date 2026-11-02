@@ -90,6 +90,7 @@ export default function FooterContent() {
     { label: tCommon("home"), href: "/" },
     { label: tCommon("team"), href: "/team" },
     { label: tCommon("sponsors"), href: "/sponsors" },
+    { label: tCommon("tickets"), href: "/tickets" },
     { label: tCommon("apply"), href: "/apply" },
   ], [tCommon]);
 
@@ -178,6 +179,13 @@ export default function FooterContent() {
             className="px-8 py-3 min-w-[180px]"
           >
             {t("applyButton")}
+          </AnimatedSlidingButton>
+          <AnimatedSlidingButton
+            href="/tickets"
+            variant="primary"
+            className="bg-[var(--color-tedx-black)] text-white border-[var(--color-tedx-black)] hover:bg-[var(--color-tedx-black)]/90 px-8 py-3 min-w-[180px]"
+          >
+            {t("ticketsButton")}
           </AnimatedSlidingButton>
         </motion.div>
       </div>

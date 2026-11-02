@@ -17,6 +17,7 @@ import {
   Handshake,
   Building2,
   CalendarClock,
+  Ticket,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
@@ -47,6 +48,7 @@ const ALL_LINKS = useMemo(() => [
   { label: t("timeline"), href: "/timeline", icon: CalendarClock },
   { label: t("team"), href: "/team", icon: Users2 },
   { label: t("sponsors"), href: "/sponsors", icon: Building2 },
+  { label: t("tickets"), href: "/tickets", icon: Ticket },
   { label: t("apply"), href: "/apply", icon: Handshake },
 ], [t]);
   const isArabic = isRTL; // isRTL يكون true عندما تكون اللغة عربية
