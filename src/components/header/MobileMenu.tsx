@@ -16,6 +16,7 @@ type MobileMenuProps = {
   shouldReduceMotion?: boolean | null;
   pathname: string;
   applyNowText: string;
+  showApply: boolean;
 };
 
 const MobileMenu = memo(function MobileMenu({
@@ -26,6 +27,7 @@ const MobileMenu = memo(function MobileMenu({
   shouldReduceMotion,
   pathname,
   applyNowText,
+  showApply,
 }: MobileMenuProps) {
   const internalReduceMotion = useReducedMotion();
   const shouldReduce = shouldReduceMotion ?? internalReduceMotion;
@@ -124,17 +126,19 @@ const MobileMenu = memo(function MobileMenu({
               );
             })}
 
-            <div className="mt-4 pt-4 border-t border-border">
-              <div onClick={() => setIsMenuOpen(false)}>
-                <AnimatedSlidingButton
-                  href="/apply"
-                  variant="primary"
-                  className="w-full justify-center py-3.5 text-base font-semibold rounded-xl shadow-sm"
-                >
-                  <span className="flex items-center gap-2">{applyNowText}</span>
-                </AnimatedSlidingButton>
+            {showApply && (
+              <div className="mt-4 pt-4 border-t border-border">
+                <div onClick={() => setIsMenuOpen(false)}>
+                  <AnimatedSlidingButton
+                    href="/apply"
+                    variant="primary"
+                    className="w-full justify-center py-3.5 text-base font-semibold rounded-xl shadow-sm"
+                  >
+                    <span className="flex items-center gap-2">{applyNowText}</span>
+                  </AnimatedSlidingButton>
+                </div>
               </div>
-            </div>
+            )}
           </nav>
         </motion.div>
       )}

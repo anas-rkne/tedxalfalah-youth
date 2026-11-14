@@ -27,8 +27,8 @@ export default async function NotFound() {
           <Button href="/" variant="primary" size="md">
             {t("backHome")}
           </Button>
-          <Button href="/apply" variant="outline" size="md">
-            {tNav("apply")}
+          <Button href="/sponsors" variant="outline" size="md">
+            {tNav("sponsors")}
           </Button>
         </div>
 
@@ -38,8 +38,8 @@ export default async function NotFound() {
             {tNav("team")}
           </Link>{" "}
           ·{" "}
-          <Link href="/apply" className="underline hover:text-red-600">
-            {tNav("apply")}
+          <Link href="/sponsors" className="underline hover:text-red-600">
+            {tNav("sponsors")}
           </Link>
         </p>
       </SectionContainer>

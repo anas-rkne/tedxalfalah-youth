@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { getEventInfo } from "@/lib/data";
 import { SITE_URL } from "@/lib/constants";
+import { APPLICATIONS_OPEN } from "@/lib/constants";
 import JsonLd from "@/components/JsonLd";
 import { eventSchema, webSiteSchema } from "@/lib/json-ld";
 import ScrollSection from "@/components/ui/ScrollSection";
@@ -76,9 +77,11 @@ export default async function Home({ params }: Props) {
         </ScrollSection>
       )}
 
-      <ScrollSection variant="default" id="apply" className="bg-white">
-        <ApplyBanner locale={locale} />
-      </ScrollSection>
+      {APPLICATIONS_OPEN && (
+        <ScrollSection variant="default" id="apply" className="bg-white">
+          <ApplyBanner locale={locale} />
+        </ScrollSection>
+      )}
     </>
   );
 }

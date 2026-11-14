@@ -4,6 +4,7 @@ import { useRef, memo } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import SectionBadge from "@/components/ui/SectionBadge";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
+import { TICKETS_OPEN } from "@/lib/constants";
 
 interface ScheduleHeroSectionProps {
   badgeLabel: string;
@@ -104,11 +105,13 @@ const ScheduleHeroSection = memo(function ScheduleHeroSection({
             {description}
           </p>
         </div>
-        <div className="mt-10 hero-fade-up" style={{ animationDelay: "0.5s" }}>
-          <AnimatedSlidingButton href="/tickets" variant="primary" className="min-w-[180px]">
-            {ticketsLabel}
-          </AnimatedSlidingButton>
-        </div>
+        {TICKETS_OPEN && (
+          <div className="mt-10 hero-fade-up" style={{ animationDelay: "0.5s" }}>
+            <AnimatedSlidingButton href="/tickets" variant="primary" className="min-w-[180px]">
+              {ticketsLabel}
+            </AnimatedSlidingButton>
+          </div>
+        )}
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-[3px] z-10">

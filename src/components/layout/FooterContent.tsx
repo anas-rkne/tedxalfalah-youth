@@ -9,6 +9,7 @@ import { Mail, ArrowUp, ArrowUpRight, MapPin, Phone, ExternalLink } from "lucide
 import { useRTL } from "@/hooks/useRTL";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
 import SafeImage from "@/components/ui/SafeImage";
+import { APPLICATIONS_OPEN, TICKETS_OPEN } from "@/lib/constants";
 
 const SOCIAL_LINKS = [
   { platform: "instagram" as const, url: "https://www.instagram.com/tedxalfalahyouth/" },
@@ -86,13 +87,18 @@ export default function FooterContent() {
   const { isRTL } = useRTL();
   const shouldReduceMotion = useReducedMotion();
 
-  const quickLinks = useMemo(() => [
-    { label: tCommon("home"), href: "/" },
-    { label: tCommon("team"), href: "/team" },
-    { label: tCommon("sponsors"), href: "/sponsors" },
-    { label: tCommon("tickets"), href: "/tickets" },
-    { label: tCommon("apply"), href: "/apply" },
-  ], [tCommon]);
+  const quickLinks = useMemo(() => {
+    const links = [
+      { label: tCommon("home"), href: "/" },
+      { label: tCommon("team"), href: "/team" },
+      { label: tCommon("sponsors"), href: "/sponsors" },
+    ];
+    // ⚠️ لا نحذف الرابط من المصفوفة نهائياً: إغلاق التذاكر/التقديم مؤقت،
+    // وإعادة الفتح تكون بمتغيّر بيئة واحد بلا رجوع إلى الفوتر.
+    if (TICKETS_OPEN) links.push({ label: tCommon("tickets"), href: "/tickets" });
+    if (APPLICATIONS_OPEN) links.push({ label: tCommon("apply"), href: "/apply" });
+    return links;
+  }, [tCommon]);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -173,20 +179,24 @@ export default function FooterContent() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-lg mx-auto py-12 md:py-14"
         >
-          <AnimatedSlidingButton
-            href="/apply"
-            variant="primary"
-            className="px-8 py-3 min-w-[180px]"
-          >
-            {t("applyButton")}
-          </AnimatedSlidingButton>
-          <AnimatedSlidingButton
-            href="/tickets"
-            variant="primary"
-            className="bg-[var(--color-tedx-black)] text-white border-[var(--color-tedx-black)] hover:bg-[var(--color-tedx-black)]/90 px-8 py-3 min-w-[180px]"
-          >
-            {t("ticketsButton")}
-          </AnimatedSlidingButton>
+          {APPLICATIONS_OPEN && (
+            <AnimatedSlidingButton
+              href="/apply"
+              variant="primary"
+              className="px-8 py-3 min-w-[180px]"
+            >
+              {t("applyButton")}
+            </AnimatedSlidingButton>
+          )}
+          {TICKETS_OPEN && (
+            <AnimatedSlidingButton
+              href="/tickets"
+              variant="primary"
+              className="bg-[var(--color-tedx-black)] text-white border-[var(--color-tedx-black)] hover:bg-[var(--color-tedx-black)]/90 px-8 py-3 min-w-[180px]"
+            >
+              {t("ticketsButton")}
+            </AnimatedSlidingButton>
+          )}
         </motion.div>
       </div>
 

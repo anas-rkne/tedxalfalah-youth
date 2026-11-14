@@ -7,8 +7,9 @@ import ApplyHero from "@/components/apply/ApplyHero";
 import ApplyTimeline from "@/components/apply/ApplyTimeline";
 import SectionBadge from "@/components/ui/SectionBadge";
 import SectionHeader from "@/components/shared/SectionHeader";
-import { APPLICATION_DEADLINE, SITE_URL } from "@/lib/constants";
+import { APPLICATION_DEADLINE, APPLICATIONS_OPEN, SITE_URL } from "@/lib/constants";
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -27,6 +28,13 @@ export default async function ApplyPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "page.apply" });
   const isClosed = new Date() > new Date(APPLICATION_DEADLINE);
+
+  // ⚠️ البوابة المزدوجة مقصودة: `APPLICATIONS_OPEN` قرار إداري فوري (إخفاء
+  // الموسم)، و`isClosed` حارس زمني لا يُتجاوَز بنشر متغيّر خاطئ. أيهما أغلق
+  // المسار، نُحوّل إلى الرئيسية بدل ترك صفحة نموذج ميتة أو 404.
+  if (!APPLICATIONS_OPEN || isClosed) {
+    redirect(`/${locale}`);
+  }
 
   return (
     <div>

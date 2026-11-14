@@ -1,5 +1,21 @@
 export const APPLICATION_DEADLINE =
   process.env.APPLICATION_DEADLINE || "2026-09-24T23:59:59+04:00";
 
+/**
+ * بوابات إظهار المسارات — مصدر الحقيقة الوحيد.
+ *
+ * ⚠️ لماذا أعلام صريحة بدل الاعتماد على موعد الإغلاق وحده؟
+ * لأن الموعد يغلق **النموذج** فقط، بينما المطلوب إخفاء **كل مدخل** إليه
+ * (nav، الفوتر، الهيرو، قسم الرئيسية). ولأن التقديم سيعود الموسم القادم
+ * والتذاكر ستُفتح لاحقاً: مفتاح واحد يُعيد كل شيء بلا لمس تصميم.
+ *
+ * الافتراضي `false` = مغلق. الفتح يتطلّب `NEXT_PUBLIC_*=true` صراحةً،
+ * فلا يُفتح المسار سهواً بنشر ناقص المتغيّرات.
+ */
+export const APPLICATIONS_OPEN =
+  process.env.NEXT_PUBLIC_APPLICATIONS_OPEN === "true";
+
+export const TICKETS_OPEN = process.env.NEXT_PUBLIC_TICKETS_OPEN === "true";
+
 export const SITE_URL =
   process.env.BASE_URL || "https://www.tedxalfalahyouth.com";

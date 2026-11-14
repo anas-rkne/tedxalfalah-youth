@@ -5,7 +5,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { validateOrigin } from "@/lib/cors";
 import { sendMail, isMailerConfigured, wrapEmailHtml } from "@/lib/mailer";
-import { APPLICATION_DEADLINE } from "@/lib/constants";
+import { APPLICATION_DEADLINE, APPLICATIONS_OPEN } from "@/lib/constants";
 
 function wordCount(text: string) {
   return text.trim().split(/\s+/).filter(Boolean).length;
@@ -207,7 +207,9 @@ export async function POST(request: Request) {
 
   // 1.5) الإغلاق التلقائي للفورم — فحص سيرفر-سايد للموعد النهائي حتى لا
   // يُقبل أي طلب بعد الموعد عبر طلبات مباشرة (الفحص العرضي وحده لا يكفي).
-  if (new Date() > new Date(APPLICATION_DEADLINE)) {
+  // ⚠️ والبوابة الإدارية تُفحص أيضاً حتى لو كان الموعد مستقبلاً: إخفاء الواجهة
+  // لا يجب أن يترك الـAPI باباً خلفياً مفتوحاً.
+  if (!APPLICATIONS_OPEN || new Date() > new Date(APPLICATION_DEADLINE)) {
     return NextResponse.json(
       { error: "Applications are closed" },
       { status: 403 }

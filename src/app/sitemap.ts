@@ -1,14 +1,23 @@
 import { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { APPLICATIONS_OPEN, TICKETS_OPEN } from "@/lib/constants";
 
 const BASE_URL = process.env.BASE_URL || "https://www.tedxalfalahyouth.com";
 
+/**
+ * ⚠️ المسارات المغلقة تُستبعد من الخريطة: إبقاء `/apply` أو `/tickets` فيها
+ * يعني إرسال دعوة لمحركات البحث إلى صفحة تُحوّل فوراً — إشارة سلبية تُضعف
+ * بقية الموقع. إعادة الفتح تُعيدهما تلقائياً مع نفس المتغيّر.
+ *
+ * `/sponsors` كانت غائبة من الخريطة رغم وجودها — أُضيفت.
+ */
 const ROUTES = [
   "",
   "/timeline",
   "/team",
-  "/apply",
-  "/tickets",
+  "/sponsors",
+  ...(APPLICATIONS_OPEN ? ["/apply"] : []),
+  ...(TICKETS_OPEN ? ["/tickets"] : []),
   "/thank-you",
 ];
 

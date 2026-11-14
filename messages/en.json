@@ -8,7 +8,7 @@
       "activations": "Activations",
       "schedule": "Schedule",
       "timeline": "Timeline",
-      "sponsors": "Partners",
+      "sponsors": "Sponsors",
       "apply": "Apply",
       "tickets": "Tickets",
       "faq": "FAQ",
@@ -152,15 +152,15 @@
       "agendaButton": "See the Agenda"
     },
     "sponsorsStrip": {
-      "heading": "Our Partners",
-      "badgeLabel": "Our Partners",
-      "introText": "We are proud to partner with leading organizations that support our vision and share our passion for spreading ideas.",
-      "stat1Label": "Partners",
+      "heading": "Our Sponsors",
+      "badgeLabel": "Our Sponsors",
+      "introText": "We are proud to work with leading organizations that support our vision and share our passion for spreading ideas.",
+      "stat1Label": "Sponsors",
       "stat2Label": "Community Support",
-      "stat3Label": "Year of Partnership",
+      "stat3Label": "Year of Sponsorship",
       "stat3Number": "2026",
-      "ctaHeading": "Become a Partner",
-      "ctaDescription": "Join our network of partners and be part of an event that inspires the next generation of thinkers and creators.",
+      "ctaHeading": "Become a Sponsor",
+      "ctaDescription": "Join our network of sponsors and be part of an event that inspires the next generation of thinkers and creators.",
       "ctaLabel": "Contact Us",
       "empty": "No sponsors yet."
     },
@@ -385,21 +385,21 @@
     },
     "sponsors": {
       "meta": {
-        "title": "Our Partners",
-        "description": "The organizations and partners supporting TEDxAlFalah Youth."
+        "title": "Our Sponsors",
+        "description": "The organizations and sponsors supporting TEDxAlFalah Youth."
       },
-      "empty": "Our partners are coming soon.",
+      "empty": "Our sponsors are coming soon.",
       "hero": {
-        "badge": "Our Partners",
-        "titleLine1": "Our Partners in",
+        "badge": "Our Sponsors",
+        "titleLine1": "Our Sponsors in",
         "titleHighlight": "Success",
         "description": "Proud to collaborate with industry leaders who share our vision of the future."
       },
       "cta": {
         "badge": "Join Us",
         "heading": "Want to become a",
-        "headingHighlight": "Partner",
-        "description": "Join our list of partners and be part of an event that inspires the next generation of thinkers and creators.",
+        "headingHighlight": "Sponsor",
+        "description": "Join our list of sponsors and be part of an event that inspires the next generation of thinkers and creators.",
         "button": "Contact Us"
       },
       "form": {

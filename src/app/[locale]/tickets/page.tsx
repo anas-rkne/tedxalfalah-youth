@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, TICKETS_OPEN } from "@/lib/constants";
+import { redirect } from "next/navigation";
 import DarkHeroSection from "@/components/shared/DarkHeroSection";
 import SectionBadge from "@/components/ui/SectionBadge";
 import SafeImage from "@/components/ui/SafeImage";
@@ -86,6 +87,13 @@ function BringItem({ icon, label }: { icon: React.ReactNode; label: string }) {
 export default async function TicketsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  // ⚠️ صفحة التذاكر مغلقة حتى تتوفّر التذاكر فعلاً: عرض صفحة تبيع تذاكر
+  // غير موجودة أسوأ من غيابها. التحويل إلى الرئيسية يحمي أي رابط محفوظ.
+  if (!TICKETS_OPEN) {
+    redirect(`/${locale}`);
+  }
+
   const isArabic = locale === "ar";
   const t = await getTranslations({ locale, namespace: "page.tickets" });
 

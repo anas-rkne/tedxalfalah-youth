@@ -20,6 +20,7 @@ import {
   Ticket,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { APPLICATIONS_OPEN, TICKETS_OPEN } from "@/lib/constants";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
 import Logo from "@/components/header/Logo";
 import NavLink from "@/components/header/NavLink";
@@ -43,19 +44,25 @@ export default function Header() {
   }, [isMenuOpen]);
 
 
-const ALL_LINKS = useMemo(() => [
-  { label: t("home"), href: "/", icon: Home },
-  { label: t("timeline"), href: "/timeline", icon: CalendarClock },
-  { label: t("team"), href: "/team", icon: Users2 },
-  { label: t("sponsors"), href: "/sponsors", icon: Building2 },
-  { label: t("tickets"), href: "/tickets", icon: Ticket },
-  { label: t("apply"), href: "/apply", icon: Handshake },
-], [t]);
+const ALL_LINKS = useMemo(() => {
+  const links = [
+    { label: t("home"), href: "/", icon: Home },
+    { label: t("timeline"), href: "/timeline", icon: CalendarClock },
+    { label: t("team"), href: "/team", icon: Users2 },
+    { label: t("sponsors"), href: "/sponsors", icon: Building2 },
+  ];
+  // ⚠️ الرابطان يُضافان بالشرط لا بالحذف: إغلاق التذاكر/التقديم لا يحذف
+  // الصفحة من الكود، بل يخفي كل مدخل إليها. إعادة الفتح = متغيّر بيئة واحد.
+  if (TICKETS_OPEN) links.push({ label: t("tickets"), href: "/tickets", icon: Ticket });
+  if (APPLICATIONS_OPEN) links.push({ label: t("apply"), href: "/apply", icon: Handshake });
+  return links;
+}, [t]);
   const isArabic = isRTL; // isRTL يكون true عندما تكون اللغة عربية
 
-const mainLinksCount = isArabic ? 5 : 6; 
-const mainLinks = ALL_LINKS.slice(0, mainLinksCount);
-const moreLinks = ALL_LINKS.slice(mainLinksCount);
+// العربية عناوينها أطول، فنُبقي رابطاً أقلّ في الشريط وننقل الباقي إلى «المزيد».
+const maxMainLinks = isArabic ? 4 : 5;
+const mainLinks = ALL_LINKS.slice(0, maxMainLinks);
+const moreLinks = ALL_LINKS.slice(maxMainLinks);
   const { scrollY } = useScroll();
   const headerBg = useTransform(
     scrollY,
@@ -152,11 +159,13 @@ const moreLinks = ALL_LINKS.slice(mainLinksCount);
 
         <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher />
-          <AnimatedSlidingButton href="/apply" variant="primary">
-            <span className="flex items-center gap-1.5">
-              {tCommon("applyNow")}
-            </span>
-          </AnimatedSlidingButton>
+          {APPLICATIONS_OPEN && (
+            <AnimatedSlidingButton href="/apply" variant="primary">
+              <span className="flex items-center gap-1.5">
+                {tCommon("applyNow")}
+              </span>
+            </AnimatedSlidingButton>
+          )}
         </div>
 
         <div className="lg:hidden flex items-center gap-2 md:gap-3">
@@ -193,6 +202,7 @@ const moreLinks = ALL_LINKS.slice(mainLinksCount);
         shouldReduceMotion={shouldReduceMotion}
         pathname={pathname}
         applyNowText={tCommon("applyNow")}
+        showApply={APPLICATIONS_OPEN}
       />
     </header>
   );

@@ -6,6 +6,7 @@ import HeroTypewriterTitle from "@/components/home/HeroTypewriterTitle";
 import Countdown from "@/components/shared/Countdown";
 import FadeUp from "@/components/shared/FadeUp";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
+import { APPLICATIONS_OPEN } from "@/lib/constants";
 
 const EVENT_DATE = "2026-12-19T09:00:00+04:00";
 
@@ -179,21 +180,23 @@ export default function HeroDynamicContent({
         <Countdown targetDate={countdownTarget ?? EVENT_DATE} />
       </FadeUp>
 
-      {/* الأزرار */}
-      <FadeUp delay={0.7}>
-        <div
-          dir="ltr"
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-lg mx-auto"
-        >
-          <AnimatedSlidingButton
-            href="/apply"
-            variant="primary"
-            className="px-8 py-3 min-w-[180px]"
+      {/* الأزرار — زر التقديم يظهر فقط عندما يكون التقديم مفتوحاً */}
+      {APPLICATIONS_OPEN && (
+        <FadeUp delay={0.7}>
+          <div
+            dir="ltr"
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-lg mx-auto"
           >
-            {applyLabel}
-          </AnimatedSlidingButton>
-        </div>
-      </FadeUp>
+            <AnimatedSlidingButton
+              href="/apply"
+              variant="primary"
+              className="px-8 py-3 min-w-[180px]"
+            >
+              {applyLabel}
+            </AnimatedSlidingButton>
+          </div>
+        </FadeUp>
+      )}
     </div>
   );
 }

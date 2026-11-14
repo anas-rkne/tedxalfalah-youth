@@ -6,6 +6,7 @@ import FilterBar, { FilterType } from "@/components/schedule/FilterBar";
 import ScheduleTimeline from "@/components/schedule/ScheduleTimeline";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { TICKETS_OPEN } from "@/lib/constants";
 
 interface SchedulePageClientProps {
   sessions: Session[];
@@ -55,13 +56,15 @@ const SchedulePageClient = memo(function SchedulePageClient({
             showSpeakers={showSpeakers}
           />
 
-          <ScrollReveal>
-            <div className="mt-16 text-center">
-              <AnimatedSlidingButton href="/tickets" variant="primary" className="min-w-[180px]">
-                Get Your Ticket
-              </AnimatedSlidingButton>
-            </div>
-          </ScrollReveal>
+          {TICKETS_OPEN && (
+            <ScrollReveal>
+              <div className="mt-16 text-center">
+                <AnimatedSlidingButton href="/tickets" variant="primary" className="min-w-[180px]">
+                  Get Your Ticket
+                </AnimatedSlidingButton>
+              </div>
+            </ScrollReveal>
+          )}
         </>
       )}
     </>
