@@ -17,5 +17,20 @@ export const APPLICATIONS_OPEN =
 
 export const TICKETS_OPEN = process.env.NEXT_PUBLIC_TICKETS_OPEN === "true";
 
+/**
+ * رعاة يظهرون في **صفحة الرعاة فقط**، ولا يُعرضون في شريط الصفحة الرئيسية.
+ *
+ * ⚠️ لماذا قائمة في الكود وليس حقلاً في Sanity؟
+ * لأن المطلوب إخفاء راعٍ واحد من موضع واحد بلا تغيير في المحتوى أو في
+ * لوحة الإدارة. حقل `showOnHomepage` كان سيتطلّب تعديل كل وثيقة موجودة
+ * (والافتراضي حينها `undefined` = ظاهر، فلا يتغيّر شيء على الموقع الحيّ).
+ *
+ * ⚠️ المقارنة بالاسم المطبَّع (trim + lowercase) لا بالمعرّف: معرّف Sanity
+ * يتغيّر لو حُذف السجل وأُعيد إنشاؤه، والاسم هو ما يتعرّف عليه الفريق.
+ *
+ * أضف اسماً هنا لإخفائه من الرئيسية. صفحة `/sponsors` لا تتأثر إطلاقاً.
+ */
+export const HOMEPAGE_HIDDEN_SPONSOR_NAMES: readonly string[] = ["the knot"];
+
 export const SITE_URL =
   process.env.BASE_URL || "https://www.tedxalfalahyouth.com";
