@@ -98,6 +98,7 @@ export default async function TicketsPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "page.tickets" });
 
   const bringItems = t.raw("bring.items") as string[];
+  const seatParagraphs = t.raw("ticket.seatMatters.body") as string[];
   const bringIcons = [
     <Shield className="w-5 h-5" key="id" />,
     <Smartphone className="w-5 h-5" key="phone" />,
@@ -226,6 +227,32 @@ export default async function TicketsPage({ params }: Props) {
               <p className="mt-3.5 text-xs text-muted-foreground text-center leading-relaxed">
                 {t("ticket.note")}
               </p>
+
+              {/* رسالة «مقعدك يعني أكثر مما تتخيل» */}
+              <div className="mt-8 pt-8 border-t border-border text-start">
+                <div className="rounded-2xl bg-red-50/60 border border-tedx-red/10 p-6 sm:p-7">
+                  <h3
+                    className={`text-base sm:text-lg font-bold text-foreground ${isArabic ? "font-arabic" : ""}`}
+                  >
+                    {t("ticket.seatMatters.title")}
+                  </h3>
+                  <div className="mt-3 space-y-3">
+                    {seatParagraphs.map((paragraph, index) => (
+                      <p
+                        key={index}
+                        className={`text-sm text-muted-foreground leading-relaxed ${isArabic ? "font-arabic" : ""}`}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                  <p
+                    className={`mt-4 text-sm font-bold text-tedx-red ${isArabic ? "font-arabic" : ""}`}
+                  >
+                    {t("ticket.seatMatters.cta")}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

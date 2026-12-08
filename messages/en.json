@@ -764,6 +764,16 @@
         "seats": "200 seats available",
         "cta": "Book Now via Platinumlist",
         "note": "You will be redirected to Platinumlist to complete your purchase securely.",
+        "seatMatters": {
+          "title": "Your Seat Means More Than You Think!",
+          "body": [
+            "Our speakers have spent months preparing, practising, and finding the courage to stand on that stage and share their stories with you.",
+            "Every seat in our audience matters. An empty chair is more than a missed attendance. It is a missed opportunity to encourage a young voice that has been eagerly waiting to be heard.",
+            "Our tickets are limited, so before you book, please make sure you can attend. Save the date, set your alarm, and show up!",
+            "Because for you, it may be just another event. For them, it could be a moment they remember for a lifetime."
+          ],
+          "cta": "Book your tickets and be part of TEDx Al Falah Youth 2026!"
+        },
         "brandName": "TEDx",
         "brandSub": "AlFalah Youth",
         "barcodeText": "TEDX-2026"
@@ -779,7 +789,7 @@
         "venueValue": "Nabd AlFalah, Abu Dhabi",
         "venueLink": "View Venue Details",
         "ageLabel": "Age Guidelines",
-        "ageValue": "Open to all ages; recommended for 13+",
+        "ageValue": "Open to all ages; recommended for 10+",
         "seatsLabel": "Seats"
       },
       "bring": {
