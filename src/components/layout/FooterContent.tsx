@@ -90,6 +90,7 @@ export default function FooterContent() {
   const quickLinks = useMemo(() => {
     const links = [
       { label: tCommon("home"), href: "/" },
+      { label: tCommon("speakers"), href: "/speakers" },
       { label: tCommon("team"), href: "/team" },
       { label: tCommon("sponsors"), href: "/sponsors" },
     ];

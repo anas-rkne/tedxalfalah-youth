@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const PLATINUMLIST_URL =
   process.env.NEXT_PUBLIC_PLATINUMLIST_URL ||
-  "https://platinumlist.net/event/tedx-youth-alfalah";
+  "https://abu-dhabi.platinumlist.net/event-tickets/tedx";
 
 /* ═══════════════════════════════════════════════════════════════
    بطاقة معلومات — تفاصيل الحدث

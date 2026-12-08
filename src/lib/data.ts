@@ -143,22 +143,66 @@ export async function getActivations(): Promise<Activation[]> {
  */
 const STATIC_SPONSORS: Sponsor[] = [
   {
-    id: "red-events",
-    name: "RED Events",
-    logoUrl: "/images/RED-Events-logo.png",
-    tier: "Community",
+    id: "528",
+    name: "528",
+    logoUrl: "/images/sponsors/528.png",
+    tier: "Platinum",
+    websiteUrl: "https://528.ae/",
+    isPublished: true,
+  },
+  {
+    id: "abu-dhabi-media-network",
+    name: "Abu Dhabi Media Network",
+    logoUrl: "/images/sponsors/abu-dhabi-media-network.png",
+    tier: "Platinum",
+    websiteUrl: "https://www.admn.ae/en/",
+    isPublished: true,
+  },
+  {
+    id: "majid",
+    name: "Majid",
+    logoUrl: "/images/sponsors/majid.png",
+    tier: "Platinum",
     isPublished: true,
   },
 ];
 
-function withStaticSponsors(fromCms: Sponsor[]): Sponsor[] {
-  const known = new Set(
-    fromCms.map((s) => `${s.id.trim().toLowerCase()}|${s.name.trim().toLowerCase()}`)
-  );
+/**
+ * ترتيب ظهور الرعاة المعتمد من العميل. الأسماء غير المذكورة هنا تُعرض
+ * بعدهم أبجدياً، فلا يختفي أي راعٍ أُضيف لاحقاً في Sanity بسبب غيابه عن القائمة.
+ */
+const SPONSOR_DISPLAY_ORDER: readonly string[] = [
+  "the knot",
+  "528",
+  "abu dhabi media network",
+  "majid",
+  "khalifa initiatives",
+];
+
+function normalizeSponsorName(name: string): string {
+  return name.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function mergeSponsors(fromCms: Sponsor[]): Sponsor[] {
+  // المقارنة بالاسم لا بالمعرّف: معرّف Sanity يتغيّر لو حُذف السجل وأُعيد
+  // إنشاؤه، والاسم هو ما يتعرّف عليه الفريق.
+  const known = new Set(fromCms.map((s) => normalizeSponsorName(s.name)));
   const extras = STATIC_SPONSORS.filter(
-    (s) => !known.has(`${s.id.trim().toLowerCase()}|${s.name.trim().toLowerCase()}`)
+    (s) => !known.has(normalizeSponsorName(s.name))
   );
-  return [...fromCms, ...extras];
+
+  return [...fromCms, ...extras]
+    .map((sponsor, index) => ({ sponsor, index }))
+    .sort((a, b) => {
+      const rank = (name: string) => {
+        const found = SPONSOR_DISPLAY_ORDER.indexOf(normalizeSponsorName(name));
+        return found === -1 ? SPONSOR_DISPLAY_ORDER.length : found;
+      };
+      const byRank = rank(a.sponsor.name) - rank(b.sponsor.name);
+      if (byRank !== 0) return byRank;
+      return a.sponsor.name.localeCompare(b.sponsor.name) || a.index - b.index;
+    })
+    .map(({ sponsor }) => sponsor);
 }
 
 export async function getSponsors(): Promise<Sponsor[]> {
@@ -192,7 +236,7 @@ export async function getSponsors(): Promise<Sponsor[]> {
         websiteUrl: s.websiteUrl ?? undefined,
       }));
 
-  return withStaticSponsors(fromCms);
+  return mergeSponsors(fromCms);
 }
 
 export async function getSessions(): Promise<Session[]> {

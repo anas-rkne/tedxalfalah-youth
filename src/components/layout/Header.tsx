@@ -18,6 +18,7 @@ import {
   Building2,
   CalendarClock,
   Ticket,
+  Mic,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { APPLICATIONS_OPEN, TICKETS_OPEN } from "@/lib/constants";
@@ -47,6 +48,7 @@ export default function Header() {
 const ALL_LINKS = useMemo(() => {
   const links = [
     { label: t("home"), href: "/", icon: Home },
+    { label: t("speakers"), href: "/speakers", icon: Mic },
     { label: t("timeline"), href: "/timeline", icon: CalendarClock },
     { label: t("team"), href: "/team", icon: Users2 },
     { label: t("sponsors"), href: "/sponsors", icon: Building2 },
