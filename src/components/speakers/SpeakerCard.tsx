@@ -11,7 +11,6 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Speaker } from "@/lib/types";
-import SafeImage from "@/components/ui/SafeImage";
 
 interface SpeakerCardProps {
   speaker: Speaker;
@@ -126,13 +125,15 @@ const SpeakerCard = memo(function SpeakerCard({ speaker, onClick }: SpeakerCardP
         {/* Image Container */}
         <div className="relative aspect-[3/4] overflow-hidden rounded-[18px]">
           {speaker.imageUrl ? (
-            <SafeImage
+            /* eslint-disable-next-line @next/next/no-img-element -- الصورة تأتي بـ srcset جاهز من Sanity، فلا حاجة لمعالج Next */
+            <img
               src={speaker.imageUrl}
+              srcSet={speaker.imageSrcSet ?? undefined}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 33vw"
               alt={t("speakerImageAlt", { name: speaker.name })}
-              fill
-              unoptimized
-              className="object-cover transition-all duration-700 ease-out group-hover:scale-[1.05]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.05]"
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-zinc-900 text-5xl font-bold text-white/50">

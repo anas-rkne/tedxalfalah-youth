@@ -2,6 +2,7 @@ export interface Speaker {
   id: string;
   name: string;
   imageUrl: string | null;
+  imageSrcSet?: string | null;
   shortDescriptor: string;
   talkTitle: string;
   themeConnection: string;

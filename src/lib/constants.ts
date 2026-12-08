@@ -29,8 +29,10 @@ export const TICKETS_OPEN = process.env.NEXT_PUBLIC_TICKETS_OPEN === "true";
  * يتغيّر لو حُذف السجل وأُعيد إنشاؤه، والاسم هو ما يتعرّف عليه الفريق.
  *
  * أضف اسماً هنا لإخفائه من الرئيسية. صفحة `/sponsors` لا تتأثر إطلاقاً.
+ *
+ * فارغة حالياً: كل الرعاة — بما فيهم The Knot — يظهرون في الرئيسية.
  */
-export const HOMEPAGE_HIDDEN_SPONSOR_NAMES: readonly string[] = ["the knot"];
+export const HOMEPAGE_HIDDEN_SPONSOR_NAMES: readonly string[] = [];
 
 export const SITE_URL =
   process.env.BASE_URL || "https://www.tedxalfalahyouth.com";

@@ -17,6 +17,7 @@ const speakers = allSpeakers.slice(0, 4).map((s) => ({
   role: s.shortDescriptor || s.talkTitle || "",
   bio: s.bio && !s.bio.includes("PLACEHOLDER") ? s.bio : t("bioFallback"),
   imageUrl: s.imageUrl || null,
+  imageSrcSet: s.imageSrcSet || null,
   socialLinks: s.socialLinks || {},
 }));
 

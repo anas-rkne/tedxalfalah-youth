@@ -6,7 +6,6 @@ import { X } from "lucide-react";
 import { useLocale } from "next-intl";
 import { InstagramIcon, LinkedinIcon, XIcon as XSocialIcon } from "@/components/ui/SocialIcons";
 import { Speaker } from "@/lib/types";
-import SafeImage from "@/components/ui/SafeImage";
 
 interface SpeakerModalProps {
   speaker: Speaker | null;
@@ -104,13 +103,15 @@ const SpeakerModal = memo(function SpeakerModal({ speaker, onClose, bioFallback 
             {/* الصورة – ثابتة على اليسار بفضل dir="ltr" */}
             <div className="relative w-full md:w-2/5 h-64 md:h-auto shrink-0 bg-muted">
               {speaker.imageUrl ? (
-                <SafeImage
+                /* eslint-disable-next-line @next/next/no-img-element -- srcset جاهز من Sanity */
+                <img
                   src={speaker.imageUrl}
-                  alt={speaker.name}
-                  fill
-                  unoptimized
-                  className="object-cover"
+                  srcSet={speaker.imageSrcSet ?? undefined}
                   sizes="(max-width: 768px) 100vw, 40vw"
+                  alt={speaker.name}
+                  loading="eager"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-muted-foreground">

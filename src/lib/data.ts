@@ -1,4 +1,4 @@
-import { sanityClient, isSanityConfigured, urlFor } from "./sanity";
+import { sanityClient, isSanityConfigured, urlFor, imageSrcSet } from "./sanity";
 import { Speaker, TeamMember, Activation, Sponsor, Session, EventInfo, GalleryImage } from "./types";
 
 async function fetchSanity<T>(groq: string): Promise<T | null> {
@@ -48,7 +48,12 @@ export async function getSpeakers(): Promise<Speaker[]> {
   return raw.map((s) => ({
     id: s.id,
     name: s.name,
-    imageUrl: s.photo ? urlFor(s.photo)?.width(400).quality(80).url() ?? null : null,
+    // الصورة الأصلية تبقى في Sanity كما هي؛ نطلب نسخة كبيرة كـ fallback
+    // ونترك `srcset` يختار المقاس المناسب لكل شاشة.
+    imageUrl: s.photo
+      ? urlFor(s.photo)?.width(1200).quality(85).auto("format").url() ?? null
+      : null,
+    imageSrcSet: s.photo ? imageSrcSet(s.photo) : undefined,
     shortDescriptor: s.shortDescriptor ?? "",
     talkTitle: s.talkTitle ?? "",
     themeConnection: s.themeConnection ?? "",
@@ -163,6 +168,7 @@ const STATIC_SPONSORS: Sponsor[] = [
     name: "Majid",
     logoUrl: "/images/sponsors/majid.png",
     tier: "Platinum",
+    websiteUrl: "https://www.majidalfuttaim.com/",
     isPublished: true,
   },
 ];
@@ -182,6 +188,14 @@ const SPONSOR_DISPLAY_ORDER: readonly string[] = [
 function normalizeSponsorName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, " ");
 }
+
+/**
+ * روابط مواقع الرعاة غير المضبوطة في Sanity بعد. القيمة في Sanity تتقدّم
+ * عليها إن وُجدت، فالخريطة هنا حلّ مؤقت لا يمنع الفريق من تحديث المحتوى.
+ */
+const SPONSOR_WEBSITE_OVERRIDES: Record<string, string> = {
+  "the knot": "https://theknot.ae/",
+};
 
 function mergeSponsors(fromCms: Sponsor[]): Sponsor[] {
   // المقارنة بالاسم لا بالمعرّف: معرّف Sanity يتغيّر لو حُذف السجل وأُعيد
@@ -233,7 +247,9 @@ export async function getSponsors(): Promise<Sponsor[]> {
         name: s.name,
         logoUrl: s.logo ? urlFor(s.logo)?.width(200).quality(80).url() ?? null : null,
         tier: s.tier,
-        websiteUrl: s.websiteUrl ?? undefined,
+        websiteUrl:
+          s.websiteUrl ??
+          SPONSOR_WEBSITE_OVERRIDES[normalizeSponsorName(s.name)],
       }));
 
   return mergeSponsors(fromCms);

@@ -21,3 +21,22 @@ export function urlFor(source: unknown) {
   if (!source || !builder) return null;
   return builder.image(source);
 }
+
+/**
+ * يبني `srcset` من CDN الخاص بـ Sanity. بدونه يُطلب مقاس واحد صغير
+ * (400px مثلًا) ثم يكبره المتصفح على شاشات retina فيبدو ضبابيًا.
+ * هنا يختار المتصفح أكبر مقاس يحتاجه فعلاً حسب `sizes`.
+ */
+export function imageSrcSet(
+  source: unknown,
+  widths: readonly number[] = [320, 480, 640, 800, 1000, 1200, 1500],
+  quality = 85
+): string | undefined {
+  if (!source || !builder) return undefined;
+  return widths
+    .map(
+      (w) =>
+        `${builder.image(source).width(w).quality(quality).auto("format").url()} ${w}w`
+    )
+    .join(", ");
+}

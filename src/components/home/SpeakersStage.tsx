@@ -6,7 +6,6 @@ import { useRTL } from "@/hooks/useRTL";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
 import SectionBadge from "@/components/ui/SectionBadge";
-import SafeImage from "@/components/ui/SafeImage";
 
 /* ═══════════════════════════════════════════
    أيقونات التواصل (محايدة)
@@ -48,6 +47,7 @@ export interface StageSpeaker {
   role: string;
   bio: string;
   imageUrl: string | null;
+  imageSrcSet?: string | null;
   socialLinks?: {
     twitter?: string;
     instagram?: string;
@@ -99,16 +99,18 @@ const SpeakerCard = memo(function SpeakerCard({
         }}
       />
 
-      {/* الصورة (SafeImage) */}
+      {/* الصورة */}
       <div className="relative w-[120px] h-[120px] rounded-[20px] overflow-hidden flex-shrink-0 mx-auto sm:mx-0 bg-muted">
         {speaker.imageUrl ? (
-          <SafeImage
+          /* eslint-disable-next-line @next/next/no-img-element -- srcset جاهز من Sanity */
+          <img
             src={speaker.imageUrl}
-            alt={speaker.name}
-            fill
-            unoptimized
-            className="object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] saturate-[0.85] contrast-[1.02] group-hover:saturate-[0.95] group-hover:contrast-[1.04] group-hover:scale-[1.06]"
+            srcSet={speaker.imageSrcSet ?? undefined}
             sizes="120px"
+            alt={speaker.name}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] saturate-[0.85] contrast-[1.02] group-hover:saturate-[0.95] group-hover:contrast-[1.04] group-hover:scale-[1.06]"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-muted-foreground">
