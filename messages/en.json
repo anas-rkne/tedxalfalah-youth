@@ -748,7 +748,7 @@
     "tickets": {
       "meta": {
         "title": "Tickets",
-        "description": "Get your ticket to TEDxAlFalah Youth — General Admission 200 AED."
+        "description": "Get your ticket to TEDxAlFalah Youth — General Admission 70 AED."
       },
       "hero": {
         "badge": "Tickets Available Now",
@@ -759,7 +759,7 @@
         "available": "Available Now",
         "type": "General Admission",
         "description": "Full-day access to all talks, side activations, and breaks.",
-        "price": "200",
+        "price": "70",
         "currency": "AED",
         "seats": "200 seats available",
         "cta": "Book Now via Platinumlist",
