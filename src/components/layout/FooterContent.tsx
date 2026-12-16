@@ -91,6 +91,7 @@ export default function FooterContent() {
     const links = [
       { label: tCommon("home"), href: "/" },
       { label: tCommon("speakers"), href: "/speakers" },
+      { label: tCommon("schedule"), href: "/schedule" },
       { label: tCommon("team"), href: "/team" },
       { label: tCommon("sponsors"), href: "/sponsors" },
     ];

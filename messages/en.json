@@ -6,7 +6,7 @@
       "team": "Team",
       "venue": "Venue",
       "activations": "Activations",
-      "schedule": "Schedule",
+      "schedule": "Agenda",
       "timeline": "Timeline",
       "sponsors": "Sponsors",
       "apply": "Apply",
@@ -482,34 +482,32 @@
     },
     "schedule": {
       "meta": {
-        "title": "Schedule",
-        "description": "The full event-day timeline for TEDxAlFalah Youth — talks, breaks, and activations."
+        "title": "Agenda",
+        "description": "The full event-day agenda for TEDxAlFalah Youth — 10 talks, 11 speakers and 4 themes at Nabdh Al Falah, Abu Dhabi on 19 December 2026."
       },
-      "title": "Schedule",
       "hero": {
-        "badge": "Event Timeline"
+        "badge": "Event Agenda",
+        "title": "THE AGENDA",
+        "description": "Ten talks, eleven speakers and four themes — from the first spark of an idea to what comes next."
       },
-      "sectionTitle": "Full Lineup",
-      "datePlaceholder": "Saturday, December 19, 2026",
-      "timesNote": "Times are approximate and may shift slightly on event day.",
-      "empty": "Full schedule coming soon.",
       "ticketsLabel": "Get Your Ticket",
-      "typeLabels": {
-        "talk": "Talk",
-        "break": "Break",
-        "activation": "Activation",
-        "registration": "Registration"
+      "stats": {
+        "talks": "Talks",
+        "speakers": "Speakers",
+        "themes": "Themes"
       },
-      "filterLabels": {
-        "all": "All",
-        "talk": "Talks",
-        "break": "Breaks",
-        "activation": "Activations"
+      "themes": {
+        "badge": "Themes",
+        "title": "Four Themes",
+        "subtitle": "Every talk is anchored to one of four ideas shaping the day."
       },
-      "periodLabels": {
-        "morning": "Morning Sessions",
-        "afternoon": "Afternoon Sessions",
-        "evening": "Closing"
+      "runOfShow": {
+        "badge": "Run of Show",
+        "title": "Event Day Programme",
+        "subtitle": "From registration at 10:00 AM to the community activation at 9:00 PM.",
+        "tbc": "To be announced",
+        "joint": "Joint talk",
+        "note": "Times are approximate and may shift slightly on event day."
       }
     },
     "apply": {
@@ -784,7 +782,7 @@
         "dateLabel": "Date",
         "dateValue": "Saturday, 19 December 2026",
         "timeLabel": "Time",
-        "timeValue": "9:00 AM – 5:00 PM",
+        "timeValue": "10:00 AM – 9:00 PM",
         "venueLabel": "Venue",
         "venueValue": "Nabd AlFalah, Abu Dhabi",
         "venueLink": "View Venue Details",

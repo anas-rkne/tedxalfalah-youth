@@ -29,7 +29,7 @@ export default async function Hero({
       tagline={t("tagline")}
       dateText={formatEventDate(eventDate ?? undefined, locale) ?? t("date")}
       venueText={t("venue")}
-      countdownTarget={eventDate ? `${eventDate}T09:00:00+04:00` : undefined}
+      countdownTarget={eventDate ? `${eventDate}T10:00:00+04:00` : undefined}
       applyLabel={t("applyLabel")}
       badgeLabel={t("badgeLabel")}
       eventYear={t("eventYear")}

@@ -14,6 +14,7 @@ const BASE_URL = process.env.BASE_URL || "https://www.tedxalfalahyouth.com";
 const ROUTES = [
   "",
   "/speakers",
+  "/schedule",
   "/timeline",
   "/team",
   "/sponsors",

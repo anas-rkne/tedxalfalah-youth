@@ -17,6 +17,7 @@ import {
   Handshake,
   Building2,
   CalendarClock,
+  CalendarDays,
   Ticket,
   Mic,
 } from "lucide-react";
@@ -46,23 +47,26 @@ export default function Header() {
 
 
 const ALL_LINKS = useMemo(() => {
+  // ⚠️ الترتيب هو الأولوية: الشرائح الأولى تظهر بارزة في الشريط الرئيسي،
+  // والبقية تنتقل تلقائياً إلى قائمة «المزيد».
+  // الأجندة والمتحدثون والفريق والتذاكر بارزون؛ الجدول الزمني (المحطات)
+  // والرعاة في «المزيد». رابط التذاكر يُضاف بالشرط لا بالحذف: إغلاق
+  // التذاكر/التقديم لا يحذف الصفحة من الكود، بل يخفي كل مدخل إليها.
   const links = [
     { label: t("home"), href: "/", icon: Home },
     { label: t("speakers"), href: "/speakers", icon: Mic },
-    { label: t("timeline"), href: "/timeline", icon: CalendarClock },
+    { label: t("schedule"), href: "/schedule", icon: CalendarDays },
     { label: t("team"), href: "/team", icon: Users2 },
+    ...(TICKETS_OPEN ? [{ label: t("tickets"), href: "/tickets", icon: Ticket }] : []),
+    { label: t("timeline"), href: "/timeline", icon: CalendarClock },
     { label: t("sponsors"), href: "/sponsors", icon: Building2 },
+    ...(APPLICATIONS_OPEN ? [{ label: t("apply"), href: "/apply", icon: Handshake }] : []),
   ];
-  // ⚠️ الرابطان يُضافان بالشرط لا بالحذف: إغلاق التذاكر/التقديم لا يحذف
-  // الصفحة من الكود، بل يخفي كل مدخل إليها. إعادة الفتح = متغيّر بيئة واحد.
-  if (TICKETS_OPEN) links.push({ label: t("tickets"), href: "/tickets", icon: Ticket });
-  if (APPLICATIONS_OPEN) links.push({ label: t("apply"), href: "/apply", icon: Handshake });
   return links;
 }, [t]);
-  const isArabic = isRTL; // isRTL يكون true عندما تكون اللغة عربية
-
-// العربية عناوينها أطول، فنُبقي رابطاً أقلّ في الشريط وننقل الباقي إلى «المزيد».
-const maxMainLinks = isArabic ? 4 : 5;
+// الخمسة الأولى (الرئيسية، المتحدثون، الأجندة، الفريق، التذاكر) تظهر في
+// الشريط الرئيسي في اللغتين؛ الباقي في «المزيد».
+const maxMainLinks = 5;
 const mainLinks = ALL_LINKS.slice(0, maxMainLinks);
 const moreLinks = ALL_LINKS.slice(maxMainLinks);
   const { scrollY } = useScroll();

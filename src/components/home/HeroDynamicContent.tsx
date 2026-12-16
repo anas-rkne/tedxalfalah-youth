@@ -8,7 +8,7 @@ import FadeUp from "@/components/shared/FadeUp";
 import AnimatedSlidingButton from "@/components/ui/AnimatedSlidingButton";
 import { APPLICATIONS_OPEN } from "@/lib/constants";
 
-const EVENT_DATE = "2026-12-19T09:00:00+04:00";
+const EVENT_DATE = "2026-12-19T10:00:00+04:00";
 
 /* ───────────────────────────────────────────────────────────
    المكون الرئيسي للواجهة
